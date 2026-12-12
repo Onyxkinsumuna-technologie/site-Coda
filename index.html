@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Préparation aux tests Vodacom : guide et exercices corrigés</title>
+<meta name="claude:search" content="Cahier complet de préparation à des tests de recrutement : guide, problèmes numériques, anglais et raisonnement visuel, dont grilles de symboles avec totaux, séries de figures, intrus, ensembles de figures et carrés à nombres. Chaque exercice est dessiné et se corrige pas à pas. Ressemble à un test psychotechnique en ligne.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A7%A9%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbfaf9;--fg:#1b1d22;--mut:#5d6068;--card:#fff;--line:#d8d5d2;--red:#d6001c;--soft:#f1eeec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--fg:#ecebe8;--mut:#a3a5ab;--card:#1e2025;--line:#3a3d44;--red:#ff5468;--soft:#25272d}}
+:root[data-theme="dark"]{--bg:#15161a;--fg:#ecebe8;--mut:#a3a5ab;--card:#1e2025;--line:#3a3d44;--red:#ff5468;--soft:#25272d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font:700 1.9rem/1.15 Georgia,"Times New Roman",serif;margin:0 0 10px;letter-spacing:-.01em}
+.intro{color:var(--mut);margin:0 0 26px;max-width:60ch}
+.tip{border-left:3px solid var(--red);padding:2px 0 2px 14px;margin:0 0 30px;max-width:62ch}
+article{border-top:1px solid var(--line);padding:26px 0 8px}
+h2{font:700 1.25rem/1.25 Georgia,serif;margin:0 0 6px}
+.q{margin:0 0 14px;max-width:62ch}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px;overflow-x:auto}
+.fig svg{display:block;margin:0 auto}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.opts span{border:1px solid var(--line);border-radius:999px;padding:3px 14px;background:var(--card)}
+details{background:var(--soft);border-radius:10px;padding:10px 14px;margin:0 0 18px}
+summary{cursor:pointer;font-weight:600;color:var(--red)}
+summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+details p{margin:8px 0 0}
+.ans{font-weight:700}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);display:flex;gap:6px;flex-wrap:wrap;padding:8px 0;margin:0 0 18px;border-bottom:1px solid var(--line)}
+nav a{color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.92rem}
+nav a:hover,nav a:focus-visible{border-color:var(--red);color:var(--red);outline:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+section{scroll-margin-top:60px}
+section>h3{font:700 1.5rem/1.2 Georgia,serif;margin:34px 0 4px}
+ul.g{padding-left:20px;margin:6px 0 14px;max-width:62ch}ul.g li{margin:4px 0}
+text{font-family:"Segoe UI",system-ui,sans-serif}
+</style>
+</head>
+<body>
+<main>
+<h1>Préparation aux tests Vodacom</h1>
+<p class="intro">Un seul cahier : guide de préparation, exercices visuels dessinés, problèmes numériques et anglais, tous corrigés pas à pas. Cherchez d’abord au brouillon, chronométré, puis ouvrez la solution.</p>
+<p class="tip">Réflexe commun : repérez ce qui reste constant, puis ce qui change d’une figure à l’autre. Traitez chaque élément séparément plutôt que la figure entière.</p>
+<div id="app"></div>
+</main>
+<script>
+const F='var(--fg)',B='var(--card)',R='var(--red)';
+const svg=(w,h,s)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" style="max-width:100%;height:auto" role="img" aria-label="Figure de l’exercice">${s}</svg>`;
+function sym(t,x,y,r=13,fill=F){
+ if(t=='c')return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+ if(t=='s')return `<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="${fill}"/>`;
+ if(t=='t')return `<polygon points="${x},${y-r} ${x+r},${y+r} ${x-r},${y+r}" fill="${fill}"/>`;
+ let p=[];for(let i=0;i<10;i++){const a=(-90+i*36)*Math.PI/180,k=i%2?r*.45:r;p.push((x+k*Math.cos(a)).toFixed(1)+','+(y+k*Math.sin(a)).toFixed(1))}
+ return `<polygon points="${p.join(' ')}" fill="${fill}"/>`;}
+const txt=(x,y,s,sz=14,c=F,w=600)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${c}" text-anchor="middle">${s}</text>`;
+const ring=(x,y,r,c=F)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${B}" stroke="${c}" stroke-width="1.6"/>`;
+const art=(n,title,q,fig,opts,sol)=>`<article><h2>${n}. ${title}</h2><p class="q">${q}</p><div class="fig">${fig}</div>${opts?`<div class="opts">${opts.map(o=>`<span>${o}</span>`).join('')}</div>`:''}<details><summary>Voir la solution</summary>${sol}</details></article>`;
+let out='';
+
+/* 1 grille de symboles */
+(function(){
+ const g=[['t','t','t','t'],['e','e','c','c'],['s','s','e','c'],['c','s','t','e']],rt=[36,16,16,21],ct=[21,23,26,19],w=44,ox=14,oy=14;
+ let s='';
+ for(let i=0;i<=4;i++)s+=`<line x1="${ox}" y1="${oy+i*w}" x2="${ox+4*w}" y2="${oy+i*w}" stroke="${F}" stroke-width="1.5"/><line x1="${ox+i*w}" y1="${oy}" x2="${ox+i*w}" y2="${oy+4*w}" stroke="${F}" stroke-width="1.5"/>`;
+ g.forEach((r,i)=>r.forEach((t,j)=>s+=sym(t,ox+j*w+w/2,oy+i*w+w/2,12)));
+ rt.forEach((v,i)=>s+=ring(ox+4*w+26,oy+i*w+w/2,15,R)+txt(ox+4*w+26,oy+i*w+w/2+5,v,13));
+ ct.forEach((v,j)=>s+=ring(ox+j*w+w/2,oy+4*w+26,15,R)+txt(ox+j*w+w/2,oy+4*w+31,v,13));
+ [['t','▲'],['e','★'],['s','■'],['c','●']].forEach((a,i)=>{s+=sym(a[0],262,38+i*40,12)+txt(292,43+i*40,'= ?',16)});
+ out+=art(1,'Grille de symboles à totaux','Chaque symbole vaut un nombre entier. Le nombre cerclé au bout de chaque ligne et de chaque colonne est la somme des valeurs. Donnez la valeur de chaque symbole.',svg(330,250,s),['▲ 8, ★ 6, ■ 5, ● 3','▲ 9, ★ 6, ■ 4, ● 2','▲ 9, ★ 5, ■ 4, ● 3','▲ 10, ★ 6, ■ 3, ● 2'],
+ '<p class="ans">Réponse : ▲ 9, ★ 6, ■ 4, ● 2.</p><p>1. La ligne 1 ne contient que ▲ : 4 × ▲ = 36, donc ▲ = 9.<br>2. Ligne 2 : 2★ + 2● = 16, donc ★ + ● = 8.<br>3. Colonne 4 : ▲ + ● + ● + ★ = 19, donc 2● + ★ = 10. En retranchant ★ + ● = 8 : ● = 2, puis ★ = 6.<br>4. Ligne 4 : ● + ■ + ▲ + ★ = 21, soit 2 + ■ + 9 + 6 = 21, donc ■ = 4.<br>5. Contrôle sur la colonne 2 : 9 + 6 + 4 + 4 = 23. ✓</p><p>Méthode : commencez par la ligne ou la colonne qui contient un seul symbole, puis soustrayez les équations entre elles.</p>');
+})();
+
+/* 2 serie cadrans */
+(function(){
+ const pos=(cx,cy,h,r)=>{const a=(h*30-90)*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+ function fig(cx,cy,n,a,b){let s=`<circle cx="${cx}" cy="${cy}" r="32" fill="${B}" stroke="${F}" stroke-width="1.8"/>`;
+  let p=pos(cx,cy,n,22);s+=`<circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill="${F}"/>`;
+  p=pos(cx,cy,a,12);s+=ring(p[0],p[1],5);
+  p=pos(cx,cy,b,22);s+=`<rect x="${p[0]-5}" y="${p[1]-5}" width="10" height="10" transform="rotate(45 ${p[0]} ${p[1]})" fill="${B}" stroke="${F}" stroke-width="1.6"/>`;return s}
+ const ser=[[0,9,3],[2,8,6],[4,7,9],[6,6,0]],op=[[10,5,3],[8,5,6],[8,5,3],[8,7,3]];
+ let s='';ser.forEach((d,i)=>s+=fig(40+i*76,42,...d));
+ s+=`<path d="M338 42h24m-7-6 7 6-7 6" stroke="${F}" fill="none" stroke-width="2"/>`+fig(398,42,0,0,0).replace(/<circle[^>]*r="5.5"[^>]*\/>|<circle[^>]*r="5"[^>]*\/>|<rect[^>]*\/>/g,'')+txt(398,52,'?',26,R,700);
+ op.forEach((d,i)=>{s+=fig(60+i*100,138,...d)+txt(60+i*100,190,i+1,15)});
+ out+=art(2,'Série de cadrans','Un point noir ●, un cercle ○ et un losange ◇ se déplacent sur des cadrans d’horloge. Quelle figure numérotée continue la série ?',svg(440,205,s),['Figure 1','Figure 2','Figure 3','Figure 4'],
+ '<p class="ans">Réponse : figure 3.</p><p>Suivez chaque élément séparément, en heures du cadran.<br>● : 12, 2, 4, 6, donc +2 heures à chaque pas, soit 8.<br>○ (rayon intérieur) : 9, 8, 7, 6, donc −1 heure par pas, soit 5.<br>◇ : 3, 6, 9, 12, donc +3 heures par pas, soit 3.<br>La figure 3 réunit ● à 8, ○ à 5 et ◇ à 3. Les autres se trompent sur un seul élément : c’est le piège habituel.</p>');
+})();
+
+/* 3 intrus */
+(function(){
+ const T=[[0,2,4],[3,5,7],[1,6,8],[1,3,4],[0,2,7],[4,6,8]];let s='';
+ T.forEach((t,k)=>{const x=10+k*66;s+=`<rect x="${x}" y="8" width="56" height="56" rx="4" fill="${B}" stroke="${F}" stroke-width="1.5"/>`;
+  for(let i=1;i<3;i++)s+=`<line x1="${x+i*56/3}" y1="8" x2="${x+i*56/3}" y2="64" stroke="${F}" opacity=".25"/><line x1="${x}" y1="${8+i*56/3}" x2="${x+56}" y2="${8+i*56/3}" stroke="${F}" opacity=".25"/>`;
+  t.forEach(c=>s+=`<circle cx="${x+(c%3)*56/3+56/6}" cy="${8+Math.floor(c/3)*56/3+56/6}" r="5.5" fill="${F}"/>`);s+=txt(x+28,84,k+1,14)});
+ out+=art(3,'Trouvez l’intrus','Une seule de ces six cases ne suit pas la règle des cinq autres. Laquelle ?',svg(410,92,s),['1','2','3','4','5','6'],
+ '<p class="ans">Réponse : case 4.</p><p>Testez les propriétés une à une : nombre de points (3 partout, donc pas la règle), puis symétrie. Dans les cases 1, 2, 3, 5 et 6, les points sont symétriques par rapport à l’axe vertical central : un point de gauche a son jumeau à droite, ou se trouve sur la colonne centrale. Dans la case 4, le point de la colonne de gauche n’a pas de jumeau à droite.</p><p>Autres règles à tester si celle-ci échoue : parité du nombre de formes, nombre de côtés, formes pleines ou vides, nombre de croisements de traits.</p>');
+})();
+
+/* 4 ensemble */
+(function(){
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ function fr(x,y,d,c,cross){let s=`<rect x="${x}" y="${y}" width="76" height="76" rx="3" fill="${B}" stroke="${F}" stroke-width="1.5"/>`,pts=[];
+  const put=()=>{for(let t=0;t<60;t++){const px=10+rnd()*56,py=10+rnd()*56;if(pts.every(q=>Math.hypot(q[0]-px,q[1]-py)>17)){pts.push([px,py]);return[px,py]}}return[40,40]};
+  for(let i=0;i<d;i++){const p=put();s+=`<circle cx="${x+p[0]}" cy="${y+p[1]}" r="5.5" fill="${F}"/>`}
+  for(let i=0;i<c;i++){const p=put(),X=x+p[0],Y=y+p[1];s+=cross?`<path d="M${X-4} ${Y-4}l8 8m0-8l-8 8" stroke="${F}" stroke-width="1.8"/>`:`<path d="M${X-4} ${Y}h8m-4-4v8" stroke="${F}" stroke-width="1.8"/>`}
+  return s}
+ let s=`<rect x="4" y="4" width="402" height="108" rx="6" fill="none" stroke="${R}" stroke-width="1.5" stroke-dasharray="5 4"/>`+txt(16,19,'A',14,R,700);
+ for(let i=0;i<4;i++)s+=fr(14+i*98,26,1,4);
+ [[1,5,0],[2,3,0],[1,4,0],[1,4,1]].forEach((o,i)=>{const x=14+i*98;s+=fr(x,122,o[0],o[1],o[2])+txt(x+38,218,i+1,15)});
+ out+=art(4,'Quelle figure appartient à l’ensemble A ?','Les quatre cases de l’ensemble A suivent la même règle. Quelle figure numérotée peut s’y intégrer ?',svg(410,228,s),['Figure 1','Figure 2','Figure 3','Figure 4'],
+ '<p class="ans">Réponse : figure 3.</p><p>Comptez par type de signe dans chaque case de A : toujours 1 point noir et 4 croix « + », positions variables. Seule la figure 3 a 1 point et 4 croix « + ». La figure 1 a 5 croix, la figure 2 a 2 points et 3 croix, la figure 4 a le bon compte mais ses signes sont des croix « × » tournées de 45°, ce qui change la nature du signe.</p><p>Méthode : listez ce qui est constant dans l’ensemble (nombre et nature des signes), ignorez ce qui varie (position), puis éliminez.</p>');
+})();
+
+/* 5 carres */
+(function(){
+ const D=[[3,2,4,5,7],[6,1,2,4,22],[5,3,1,6,27],[4,3,2,8,'?']];let s='';
+ D.forEach((d,k)=>{const x=34+k*96,y=30;s+=`<rect x="${x}" y="${y}" width="54" height="54" fill="${B}" stroke="${F}" stroke-width="1.8"/>`+txt(x-9,y+4,d[0],15)+txt(x+63,y+4,d[1],15)+txt(x-9,y+72,d[2],15)+txt(x+63,y+72,d[3],15)+txt(x+27,y+33,d[4],20,d[4]=='?'?R:F,700)});
+ out+=art(5,'Carrés à quatre nombres','Les quatre nombres aux coins de chaque carré déterminent le nombre central. Quel nombre remplace le point d’interrogation ?',svg(410,125,s),['22','24','26','29'],
+ '<p class="ans">Réponse : 26.</p><p>Notez TG, TD, BG, BD (haut gauche, haut droit, bas gauche, bas droit). Essayez les sommes, puis les produits croisés.<br>Carré 1 : 3 × 5 − 2 × 4 = 15 − 8 = 7. ✓<br>Carré 2 : 6 × 4 − 1 × 2 = 24 − 2 = 22. ✓<br>Carré 3 : 5 × 6 − 3 × 1 = 30 − 3 = 27. ✓<br>Carré 4 : 4 × 8 − 3 × 2 = 32 − 6 = <b>26</b>.</p><p>Règle : produit de la diagonale haut gauche–bas droit moins produit de l’autre diagonale. Les règles de ce type sont : somme, différence, produit, nombre à deux chiffres, et combinaisons des diagonales.</p>');
+})();
+const vis=out;out='';
+function sq(D){let s='';D.forEach((d,k)=>{const x=34+k*96,y=30;s+=`<rect x="${x}" y="${y}" width="54" height="54" fill="${B}" stroke="${F}" stroke-width="1.8"/>`+txt(x-9,y+4,d[0],15)+txt(x+63,y+4,d[1],15)+txt(x-9,y+72,d[2],15)+txt(x+63,y+72,d[3],15)+txt(x+27,y+33,d[4],20,d[4]=='?'?R:F,700)});return svg(410,125,s)}
+function tl(T){let s='';T.forEach((t,k)=>{const x=10+k*66;s+=`<rect x="${x}" y="8" width="56" height="56" rx="4" fill="${B}" stroke="${F}" stroke-width="1.5"/>`;for(let i=1;i<3;i++)s+=`<line x1="${x+i*56/3}" y1="8" x2="${x+i*56/3}" y2="64" stroke="${F}" opacity=".25"/><line x1="${x}" y1="${8+i*56/3}" x2="${x+56}" y2="${8+i*56/3}" stroke="${F}" opacity=".25"/>`;t.forEach(c=>s+=`<circle cx="${x+(c%3)*56/3+56/6}" cy="${8+Math.floor(c/3)*56/3+56/6}" r="5.5" fill="${F}"/>`);s+=txt(x+28,84,k+1,14)});return svg(410,92,s)}
+function gr(g,rt,ct,leg){const n=g.length,w=44,ox=14,oy=14;let s='';for(let i=0;i<=n;i++)s+=`<line x1="${ox}" y1="${oy+i*w}" x2="${ox+n*w}" y2="${oy+i*w}" stroke="${F}" stroke-width="1.5"/><line x1="${ox+i*w}" y1="${oy}" x2="${ox+i*w}" y2="${oy+n*w}" stroke="${F}" stroke-width="1.5"/>`;g.forEach((r,i)=>r.forEach((t,j)=>s+=sym(t,ox+j*w+w/2,oy+i*w+w/2,12)));rt.forEach((v,i)=>s+=ring(ox+n*w+26,oy+i*w+w/2,15,R)+txt(ox+n*w+26,oy+i*w+w/2+5,v,13));ct.forEach((v,j)=>s+=ring(ox+j*w+w/2,oy+n*w+26,15,R)+txt(ox+j*w+w/2,oy+n*w+31,v,13));leg.forEach((t,i)=>s+=sym(t,215,38+i*40,12)+txt(245,43+i*40,'= ?',16));return svg(290,195,s)}
+const A=a=>`<p class="ans">Réponse : ${a}.</p>`;
+out+=art(6,'Carrés : produits du haut et du bas','Quel nombre remplace le point d’interrogation ? Les coins sont lus dans l’ordre haut gauche, haut droit, bas gauche, bas droit.',sq([[2,5,1,3,7],[4,3,2,2,8],[6,2,3,1,9],[5,4,3,2,'?']]),['12','14','16','17'],A('14')+'<p>Produit du haut moins produit du bas. 2 × 5 − 1 × 3 = 7 ✓ ; 4 × 3 − 2 × 2 = 8 ✓ ; 6 × 2 − 3 × 1 = 9 ✓ ; 5 × 4 − 3 × 2 = 14.</p>');
+out+=art(7,'Carrés : diagonales','Quel nombre remplace le point d’interrogation ?',sq([[2,1,3,4,24],[3,4,1,2,25],[1,3,2,6,35],[4,2,1,5,'?']]),['21','27','30','36'],A('27')+'<p>(Somme d’une diagonale) × (somme de l’autre). (2 + 4) × (1 + 3) = 24 ✓ ; (3 + 2) × (4 + 1) = 25 ✓ ; (1 + 6) × (3 + 2) = 35 ✓ ; (4 + 5) × (2 + 1) = 27.</p>');
+out+=art(8,'Intrus : nombre de points','Une case ne suit pas la règle des cinq autres. Laquelle ?',tl([[0,4],[2,6],[1,7],[3,5],[0,2,8],[4,8]]),['1','2','3','4','5','6'],A('case 5')+'<p>Comptez les points : 2, 2, 2, 2, 3, 2. Quand les positions varient trop, la règle porte presque toujours sur un nombre.</p>');
+out+=art(9,'Intrus : alignement','Une case ne suit pas la règle des cinq autres. Laquelle ?',tl([[0,1,2],[2,5,8],[3,4,5],[0,4,8],[1,4,7],[6,7,8]]),['1','2','3','4','5','6'],A('case 4')+'<p>Dans les cases 1, 2, 3, 5 et 6, les trois points sont alignés horizontalement ou verticalement. Dans la case 4, ils forment une diagonale.</p>');
+out+=art(10,'Grille de symboles 3 × 3','Trouvez la valeur de chaque symbole.',gr([['t','t','e'],['e','s','s'],['s','t','t']],[12,14,10],[13,10,13],['t','e','s']),['▲ 3, ★ 6, ■ 4','▲ 4, ★ 6, ■ 3','▲ 3, ★ 5, ■ 4','▲ 2, ★ 7, ■ 4'],A('▲ 3, ★ 6, ■ 4')+'<p>Ligne 1 : 2▲ + ★ = 12, donc ★ = 12 − 2▲. Ligne 3 : ■ + 2▲ = 10, donc ■ = 10 − 2▲. Ligne 2 : ★ + 2■ = 14 devient 12 − 2▲ + 20 − 4▲ = 14, donc 6▲ = 18 et ▲ = 3. Puis ★ = 6 et ■ = 4. Contrôle, colonne 2 : 3 + 4 + 3 = 10 ✓.</p>');
+const vis2=vis+out;out='';
+const N=[['Un aller de 60 km se fait à 40 km/h, le retour à 60 km/h avec 12 minutes d’arrêt. Vitesse moyenne totale ?','44,4 km/h','Aller 90 min, retour 60 min, arrêt 12 min : 162 min = 2,7 h. 120 ÷ 2,7 ≈ 44,4. Ne faites jamais la moyenne simple des vitesses.'],['Or, argent, bronze : argent = 3 × or, bronze = argent + 20, total 300. Combien de chaque ?','40, 120, 140','7x + 20 = 300, donc x = 40.'],['Après des remises de 20 % puis 25 %, un produit coûte 360 USD. Prix initial et remise totale ?','600 USD, 40 %','0,80 × 0,75 = 0,60. 360 ÷ 0,60 = 600.'],['Achat 150 USD, vente 180 USD. Marge sur le coût, sur le prix de vente, et prix pour 25 % de marge sur la vente ?','20 %, 16,7 %, 200 USD','30 ÷ 150, 30 ÷ 180, puis 150 ÷ 0,75.'],['8 employés de moyenne 35 ans. Deux de 50 et 46 ans partent, 3 de moyenne 30 arrivent. Nouvelle moyenne ?','30,4 ans','280 − 96 + 90 = 274, puis 274 ÷ 9.'],['8 ouvriers feraient un chantier en 12 jours. Après 4 jours, 4 s’ajoutent, 3 jours plus tard 5 partent. Durée totale ?','11 jours','96 jours-ouvrier. 32 faits, puis 36, il reste 28 pour 7 ouvriers : 4 jours. 4 + 3 + 4.'],['20 personnes : 9 hommes (4 malades), 11 femmes (3 malades). P(femme sachant malade) ? P(2 tirées sont malades) ?','3/7 ≈ 0,43 ; 21/190 ≈ 0,11','7 malades dont 3 femmes. C(7,2) ÷ C(20,2).'],['10 L à 12 % + x L à 30 % donnent 20 %. x ?','8 L','1,2 + 0,3x = 0,2(10 + x), donc x = 8.'],['Un prix : +40 %, −25 %, +20 %. Variation totale ?','+26 %','1,4 × 0,75 × 1,2 = 1,26.'],['Trois enfants d’âges entiers distincts, somme 30, l’aîné a le double du plus jeune. Âges ?','7, 9, 14','a + (30 − 3a) + 2a = 30 avec a < 30 − 3a < 2a, donc a = 7.'],['40 personnes, vivres pour 30 jours. Après 6 jours 10 partent, 8 jours plus tard 20 arrivent. Durée restante ?','14,4 jours','1 200 rations. 240 + 240 consommées, 720 restent pour 50 personnes.'],['Deux villes à 360 km. Un train part à 80 km/h, 30 min après un autre part en sens inverse à 100 km/h. Rencontre après le second départ ?','1 h 46 min 40 s','Après 30 min il reste 320 km, vitesse de rapprochement 180 km/h : 16/9 h.'],['Père = 3 × fils. Il y a 12 ans, père = 7 × fils. Âges ?','54 et 18 ans','3S − 12 = 7(S − 12), donc S = 18.'],['5 nombres de moyenne 24 ; sans l’un d’eux la moyenne des 4 vaut 21. Nombre retiré ?','36','120 − 84.'],['Urne : 5 rouges, 4 bleues, 3 vertes. Deux tirages sans remise : P(même couleur) ?','19/66 ≈ 0,29','(10 + 6 + 3) ÷ 66.'],['Pompe A 6 h, pompe B 4 h, drain C 12 h. Tout ouvert, temps de remplissage ?','3 h','1/6 + 1/4 − 1/12 = 1/3.'],['Un prix monte de 20 % puis baisse de 10 % et vaut 540 USD. Prix initial ?','500 USD','540 ÷ 1,08.'],['2 000 USD à 10 % sur 3 ans : intérêts simples puis composés ?','2 600 et 2 662 USD','2 000 × 1,1³ = 2 662.'],['Un bénéfice de 4 800 USD est partagé 5 : 3 : 2. Part de chacun ?','2 400, 1 440, 960','Une part = 4 800 ÷ 10 = 480.'],['1 200 demandes, 35 % numériques, dont 60 % résolues en une fois. Combien résolues en une fois ?','252','1 200 × 0,35 = 420 ; 420 × 0,6.'],['Un prix passe de 80 à 100 USD, puis à 90 USD. Variation totale ?','+12,5 %','90 ÷ 80 = 1,125.']];
+const L=(a,t)=>a.forEach((e,i)=>out+=`<article><h2>${i+1}. ${t}</h2><p class="q">${e[0]}</p><details><summary>Voir la solution</summary><p class="ans">${e[1]}</p><p>${e[2]}</p></details></article>`);
+L(N,'Problème');const num=out;out='';
+const E=[['The team ___ completed its report.','has','Nom collectif traité comme une unité, « its » le confirme.'],['The number of applicants ___ increased. / A number of applicants ___ withdrawn.','has / have','« The number of » est singulier, « a number of » veut dire plusieurs.'],['Neither the manager nor the employees ___ aware of the delay.','are','Accord avec le sujet le plus proche de « nor ».'],['Neither of the options ___ viable.','is','« Neither of » est suivi du singulier en anglais formel.'],['She suggested that he ___ a doctor.','see','Après « suggest that », forme de base.'],['By the time we arrived, the meeting ___.','had already started','Past perfect pour l’action antérieure.'],['I wish I ___ more time.','had','« I wish » + prétérit pour un regret présent.'],['If the network had been stable, customers ___ complained.','wouldn’t have','Troisième conditionnel.'],['There were ___ errors this month (fewer / less).','fewer','Nom dénombrable.'],['Closest to « resilient » : fragile / adaptable / hesitant / ordinary.','adaptable','Résilient : qui se remet vite d’une difficulté.'],['Ubiquitous, scrutinize, lenient, reluctant.','présent partout, examiner de près, indulgent, réticent','Mots de niveau soutenu fréquents en test.'],['He is the manager ___ I spoke to (who / whom).','whom','Complément d’objet : « who » est toléré à l’oral.']];
+L(E,'Question');const ang=out;
+const guide=`<h3>Guide de préparation</h3><p class="q">Le vrai test est un questionnaire en ligne de 43 pages, une question à 1 point par page, avec chronomètre. Il mêle connaissances, raisonnement logique et visuel (figures), raisonnement numérique (contextes Vodacom ou M-Pesa) et anglais.</p><ul class="g"><li>Visez environ une minute par question. Au-delà, passez à la suivante.</li><li>Posez les calculs par écrit et vérifiez l’ordre de grandeur.</li><li>Pourcentages : multipliez les coefficients (−20 % puis −25 % donne × 0,60).</li><li>Moyennes : somme = moyenne × effectif. Travail : total en jours-personnes.</li><li>Figures : isolez chaque élément (nombre, position, rotation) et trouvez son pas.</li><li>Grilles à totaux : partez de la ligne qui contient un seul symbole.</li><li>Veille : sommeil complet, connexion stable, appareil chargé, notifications coupées.</li></ul><p class="q">Plan conseillé : jour 1 numérique, jour 2 figures, jour 3 anglais, jour 4 test blanc de 43 questions sans la solution. Pour l’entretien, préparez une présentation d’une minute : formation d’économiste, analyse de données, une réalisation concrète, et ce que vous voulez apprendre.</p>`;
+document.getElementById('app').innerHTML=`<nav aria-label="Sections"><a href="#guide">Guide</a><a href="#visuel">Figures</a><a href="#numerique">Numérique</a><a href="#anglais">Anglais</a></nav><section id="guide">${guide}</section><section id="visuel"><h3>Raisonnement logique et visuel (10 exercices)</h3>${vis2}</section><section id="numerique"><h3>Raisonnement numérique (${N.length} problèmes)</h3>${num}</section><section id="anglais"><h3>English Assessment (${E.length} questions)</h3>${ang}</section>`;
+</script>
+</body>
+</html>

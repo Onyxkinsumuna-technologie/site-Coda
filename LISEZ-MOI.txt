@@ -1,0 +1,16 @@
+SITE : Préparation aux tests Vodacom
+=====================================
+Contenu du dossier
+  index.html  Le site complet (page unique : guide, figures, numérique, anglais). Aucun fichier externe, aucune dépendance.
+  404.html    Page affichée si l’adresse est introuvable.
+
+Test en local
+  Double-cliquez sur index.html : il s’ouvre dans le navigateur, même sans connexion.
+
+Mettre en ligne (au choix, gratuit)
+  1. Netlify Drop : allez sur app.netlify.com/drop et glissez-déposez le dossier site-vodacom.
+  2. GitHub Pages : créez un dépôt, envoyez index.html et 404.html à la racine, puis Settings > Pages > Deploy from a branch (main, dossier root).
+  3. Cloudflare Pages ou Vercel : créez un projet, importez le dossier, sans commande de build, dossier de sortie « . » (racine).
+
+Modifier le contenu
+  Les problèmes numériques (tableau N) et les questions d’anglais (tableau E) se trouvent dans la balise <script> en bas de index.html. Ajoutez une ligne [énoncé, réponse, explication] pour ajouter un exercice.
